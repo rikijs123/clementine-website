@@ -1,0 +1,154 @@
+Create a complete, professional, warm and inviting website for "Clementine" — a family cafe located in Jelgava, Latvia, at Akadēmijas iela 4a, LV-3001.
+
+BRAND & STYLE:
+- Brand name: Clementine (latviski arī "Klementīne")
+- Location: Jelgava, Latvia, Akadēmijas iela 4a, LV-3001
+- Owners: Karīna and Dmitrijs Kirilovi (a family business, opened March 2025)
+- Style: Cozy, warm, family-friendly, modern but homey. Use a palette of soft clementine orange (#F4A261), warm cream (#FDF6EC), sage green (#A8B5A0), charcoal text (#2D2D2D), and white accents. The interior has warm red/orange accent walls, wooden elements, hanging plants, hexagonal wall decorations, and warm pendant lighting.
+- Typography: Elegant serif for headings (like Playfair Display), clean sans-serif for body (like Inter or Poppins).
+- Mood: Welcoming, relaxed, "a place that brings people together", homemade feel, high-quality but accessible. The cafe is decorated with flowers, fairy lights, and seasonal decorations (Christmas wreaths and garlands in winter).
+- Language: The entire website must be in LATVIAN. All buttons, labels, navigation, and content in Latvian.
+
+KNOWN FACTS TO INCLUDE:
+- SIA "Clementine", reģ. nr. 40203560761
+- NACE kods: 56.11 (Restorānu pakalpojumi)
+- Phone: 29587936
+- Languages spoken: LV, ENG, RU
+- Payment: card accepted
+- Parking: free parking available
+- Accessibility: accessible for people with mobility impairments
+- Family friendly: yes, families with children welcome
+- Can host: weddings, celebrations, tastings, banquets
+- Food can be customized to guest preferences
+
+PAGES & SECTIONS:
+
+1. HERO SECTION (Homepage):
+- Full-width beautiful image of the cafe exterior in winter with Christmas decorations (green wreaths, red ribbons, fairy lights, chalkboard sign) OR interior with warm lighting and flowers.
+- Headline: "Clementine — ģimenes kafejnīca Jelgavā"
+- Subheadline: "Vieta, kura apvieno cilvēkus. Brokastis visas dienas garumā, gardi ēdieni un pašceptas kūkas."
+- Call-to-action buttons: "Skatīt ēdienkarti" and "Rezervēt galdu"
+- Top info bar: phone 29587936, address Akadēmijas iela 4a, Jelgava, working hours.
+
+2. ABOUT US / PAR MUMS:
+- Heading: "Par Clementine"
+- Story: Owners Karīna and Dmitrijs Kirilovi opened this family cafe in March 2025. Karīna dreamed of this place for 10 years. She used to walk past this location and always thought "someday this will be my cafe." When the previous tenants left in March, they renovated everything with their own hands. The cafe has a warm, free atmosphere without a stiff restaurant vibe. "We wanted to prove to ourselves and others that entrepreneurship can be started," they say.
+- Photo placeholder of Karīna and Dmitrijs behind the counter (from Zemgales Ziņas article).
+- Values: family warmth, homemade food, individual approach, quality ingredients, cozy atmosphere.
+- Quote: "Es dzīvoju netālu, bieži gāju garām šai vietai un vienmēr pie sevis nodomāju – kādreiz man šeit būs kafejnīca." — Karīna
+
+3. MENU / ĒDIENKARTE:
+- Heading: "Mūsu ēdienkarte"
+- Note: "Papildus iespējams pielāgot ēdienu jūsu gaumei."
+- Sections with cards:
+  * BROKAŠTIS (All-day breakfast):
+    - Pilngraudu maizes tosti ar avokādo smēriņu, plaučolu, lasi vai bekonu – 10,00 EUR
+    - Angļu brokastis – 8,50 EUR
+    - Čorizo desiņas ar kartupeļu biezeni, salātiem un mērci – 8,50 EUR
+  * OTRIE ĒDIENI (placeholder items with prices in EUR — add typical cafe mains)
+    - [Placeholder: daily soups, pasta, grilled dishes]
+  * DESERTI UN KŪKAS:
+    - Pašceptas kūkas (homemade cakes)
+    - Melleņu tartes
+    - Karamelizētu riekstu tartes
+    - Sīrņiki (cottage cheese pancakes) with berries
+    - [Placeholder prices: 3,50–6,00 EUR]
+  * DZĒRIENI:
+    - Kafija (coffee)
+    - Tēja (tea)
+    - Smūtiji (smoothies)
+    - Kokteiļi (cocktails)
+    - Lattes
+    - [Placeholder prices: 2,50–5,00 EUR]
+- Button: "Skatīt pilnu ēdienkarti" (placeholder for PDF or full menu page)
+
+4. GALLERY / GALERIJA:
+- Heading: "Mūsu kafejnīca"
+- Masonry photo gallery with these specific images:
+  * Cafe exterior in winter with Christmas decorations (green wreaths, red ribbons, fairy lights, large windows, chalkboard sign)
+  * Interior with warm red walls, wooden tables, hanging plants, hexagonal decorations, pendant lights
+  * Display of homemade cakes and tarts (blueberry tarts, caramelized nut tarts, meringue-topped desserts)
+  * Cottage cheese pancakes (sīrņiki) with blueberries on a plate
+  * Table setting with pastries, tea, and coffee cups on wooden table
+  * Cozy evening atmosphere with warm lighting
+- Lightbox on click.
+
+5. SERVICES & EVENTS / PASĀKUMI UN ĪPAŠĪBAS:
+- Heading: "Ko piedāvājam"
+- Cards with icons:
+  * Ģimenēm ar bērniem — bērnu stūrītis, ģimenei draudzīga vide
+  * Cilvēkiem ar kustību traucējumiem — pieejama vieta
+  * Kāzu un svinību vieta — svinības, banketi, dzimšanas dienas
+  * Degustācijas — īpaši pasākumi
+  * Maksājums ar karti — visa veida maksājumu kartes
+  * Bezmaksas auto stāvvieta — ērta piekļuve
+  * Ēdienu pielāgošana — pēc jūsu gaumes un vēlmēm
+  * Wi-Fi — bezmaksas internets
+
+6. TESTIMONIALS / VIESU ATSAUKSMES:
+- Heading: "Ko saka mūsu viesi"
+- 3-4 testimonial cards with star ratings and short Latvian text (PLACEHOLDER — replace with real reviews from Google Maps or Facebook when available):
+  * "Viss bija ļoti garšīgi un skaisti! Paldies!" — ★★★★★
+  * "Mājīga atmosfēra un lieliska apkalpošana." — ★★★★★
+  * "Labākā kafejnīca Jelgavā! Noteikti atgriezīsimies." — ★★★★★
+  * "Pašceptās kūkas ir fantastiskas!" — ★★★★★
+- Note: "Atsauksmes no Google Maps un Facebook"
+
+7. CONTACT / KONTAKTI:
+- Heading: "Kontakti"
+- Address: Akadēmijas iela 4a, Jelgava, LV-3001
+- Phone: 29587936
+- Email: placeholder (info@clementine.lv or ask owners)
+- Working hours:
+  * Pirmdiena — pēc pieprasījuma
+  * Otrdiena–Ceturtdiena: 8:00–19:00
+  * Piektdiena: 8:00–21:00
+  * Sestdiena: 9:00–21:00
+  * Svētdiena: 9:00–18:00
+- Languages: Latviešu, English, Русский
+- Payment: Maksājums ar karti
+- Parking: Bezmaksas auto stāvvieta
+- Accessibility: Pieejama cilvēkiem ar kustību traucējumiem
+- Google Maps embedded iframe showing Akadēmijas iela 4a, Jelgava
+- Social media icons: Instagram, Facebook (placeholder links — to be updated with real accounts)
+
+8. FOOTER:
+- Logo: Clementine
+- Quick links: Sākums, Par mums, Ēdienkarte, Galerija, Kontakti
+- Social icons: Instagram, Facebook
+- Copyright: "© 2026 SIA Clementine. Visas tiesības aizsargātas."
+- Reģ. nr.: 40203560761
+- Note: "Jelgava, Latvija"
+
+TECHNICAL REQUIREMENTS:
+- Fully responsive (mobile, tablet, desktop)
+- Smooth scroll, subtle fade-in animations on scroll
+- Fast loading, optimized images
+- SEO-friendly structure with proper heading hierarchy
+- Meta title: "Clementine — Ģimenes kafejnīca Jelgavā | Brokastis, Kūkas, Kafija"
+- Meta description: "Mājīga ģimenes kafejnīca Jelgavā. Brokastis visas dienas garumā, otrie ēdieni, deserti un pašceptas kūkas. Akadēmijas iela 4a."
+- Open Graph tags for social sharing
+- Schema.org LocalBusiness structured data with:
+  * @type: Restaurant
+  * name: Clementine
+  * address: Akadēmijas iela 4a, Jelgava, LV-3001, Latvia
+  * telephone: +37129587936
+  * openingHours: [see working hours above]
+  * priceRange: €€
+  * servesCuisine: Latvian, European, Breakfast, Cafe
+  * paymentAccepted: Card
+  * currenciesAccepted: EUR
+
+NAVIGATION (sticky header):
+- Logo left
+- Links: Sākums, Par mums, Ēdienkarte, Galerija, Kontakti
+- CTA button: "Rezervēt galdu"
+- Mobile hamburger menu
+
+DESIGN NOTES:
+- The cafe interior has warm terracotta/red accent walls, dark wooden furniture, hanging plants, hexagonal black wall decorations, warm Edison-style pendant lights, and a cozy eclectic vibe.
+- Exterior has large glass windows, modern signage "CLEMENTINE" in white on dark green background, fairy lights, seasonal decorations.
+- Use images that reflect this warm, inviting, slightly bohemian but clean aesthetic.
+- Avoid corporate stiffness. This is a family place where everyone should feel at home.
+
+Build this as a complete, multi-section single-page website (homepage with scrollable anchor sections). Ensure each section has its own feel while maintaining visual consistency.

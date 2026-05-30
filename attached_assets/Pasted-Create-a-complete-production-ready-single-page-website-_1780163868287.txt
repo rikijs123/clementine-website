@@ -1,0 +1,374 @@
+Create a complete, production-ready single-page website for "Clementine" — a family cafe in Jelgava, Latvia. Build it as a single-page application with scrollable anchor sections and a sticky header. The entire site must be in LATVIAN language.
+
+---
+
+## BRAND & BUSINESS FACTS
+
+- Name: Clementine (latviski arī "Klementīne")
+- Legal entity: SIA "Clementine", reģ. nr. 40203560761
+- NACE code: 56.11 (Restorānu pakalpojumi)
+- Location: Akadēmijas iela 4a, Jelgava, LV-3001, Latvia
+- Owners: Karīna and Dmitrijs Kirilovi (family business, opened March 2025)
+- Phone: 29587936 (display as +371 29 587 936)
+- Email: placeholder — info@clementine.lv (to be confirmed with owners)
+- Languages: Latviešu, English, Русский
+- Payment: Card accepted (Maksājums ar karti)
+- Parking: Free parking available (Bezmaksas auto stāvvieta)
+- Accessibility: Accessible for people with mobility impairments (Pieejama cilvēkiem ar kustību traucējumiem)
+- Family friendly: Yes, families with children welcome (Ģimenēm ar bērniem)
+- Events: Can host weddings, celebrations, tastings, banquets (Kāzu vieta, degustācijas, banketi)
+- Customization: Food can be customized to guest preferences (Ēdienu pielāgošana pēc vēlmēm)
+- Story: Karīna dreamed of this cafe for 10 years. She used to walk past this location and always thought "someday this will be my cafe." When previous tenants left in March 2025, Karīna and Dmitrijs renovated everything with their own hands and opened the cafe. Quote: "Es dzīvoju netālu, bieži gāju garām šai vietai un vienmēr pie sevis nodomāju – kādreiz man šeit būs kafejnīca." — Karīna
+- Philosophy: "Vieta, kura apvieno cilvēkus." Warm, free atmosphere without stiff restaurant vibes. Family warmth, homemade food, individual approach, quality ingredients.
+
+---
+
+## DESIGN SYSTEM
+
+### Color Palette
+Use these exact colors:
+- Clementine Orange (Primary): #F4A261 — accent color for buttons, highlights, links
+- Warm Cream (Background): #FDF6EC — main page background
+- Sage Green (Accent): #A8B5A0 — secondary accents, hover states, subtle backgrounds
+- Charcoal (Text): #2D2D2D — main text color
+- White: #FFFFFF — cards, sections, contrast areas
+- Add a soft warm gradient from cream to white for section transitions.
+
+### Typography
+- Headings: Playfair Display (elegant serif)
+- Body text: Inter (clean sans-serif)
+- Load both via Google Fonts <link> in the HTML head.
+
+### Style Notes
+- Warm, cozy, inviting, family-friendly aesthetic
+- The interior has warm terracotta/red accent walls, dark wooden furniture, hanging plants, hexagonal black wall decorations, warm Edison-style pendant lights
+- Exterior has large glass windows, modern signage "CLEMENTINE" in white on dark green background, fairy lights, seasonal decorations (Christmas wreaths, garlands in winter)
+- Plenty of whitespace, soft shadows, rounded corners on cards (12–16px border-radius)
+- Avoid corporate stiffness. This is a family place where everyone should feel at home.
+
+---
+
+## IMAGES TO USE
+
+Use these 5 images throughout the site. They are from the official Visit Jelgava page:
+
+1. Cafe exterior in winter — Large glass windows, "CLEMENTINE" signage, Christmas wreaths with red ribbons, fairy lights, chalkboard sign, snow on ground. Use for: Hero background, Gallery, Open Graph image.
+   Source: https://visit.jelgava.lv/lv/izgarsot/kafejnicas-un-krodzini/item/5581-jaunums-kafejnica-clementine
+
+2. Cafe interior — Warm terracotta/red walls, dark wooden tables, hanging plants, hexagonal wall decorations, pendant Edison lights, cozy eclectic vibe. Use for: About section, Gallery.
+   Source: https://visit.jelgava.lv/lv/izgarsot/kafejnicas-un-krodzini/item/5581-jaunums-kafejnica-clementine
+
+3. Desserts and tarts display — Blueberry tarts, caramelized nut tarts, meringue-topped desserts, beautifully arranged. Use for: Menu desserts section, Gallery.
+   Source: https://visit.jelgava.lv/lv/izgarsot/kafejnicas-un-krodzini/item/5581-jaunums-kafejnica-clementine
+
+4. Syrniki with blueberries — Cottage cheese pancakes (sīrņiki) with fresh blueberries on a plate, cozy table setting. Use for: Menu breakfast section, Gallery.
+   Source: https://visit.jelgava.lv/lv/izgarsot/kafejnicas-un-krodzini/item/5581-jaunums-kafejnica-clementine
+
+5. Breakfast plates and coffee — Pastries, tea/coffee cups, wooden table, cozy morning atmosphere. Use for: Menu section, Gallery.
+   Source: https://visit.jelgava.lv/lv/izgarsot/kafejnicas-un-krodzini/item/5581-jaunums-kafejnica-clementine
+
+---
+
+## SECTIONS (Single Page, Scrollable Anchors)
+
+### 1. TOP INFO STRIP
+- Phone: 29587936 (clickable tel: link)
+- Address: Akadēmijas iela 4a, Jelgava
+- Working hours summary: O–C: 8:00–19:00, P: 8:00–21:00, S: 9:00–21:00, Sv: 9:00–18:00
+- Background: sage green (#A8B5A0), text: white
+
+### 2. STICKY HEADER (Navigation)
+- Logo left: "Clementine" in Playfair Display, with a small clementine orange icon
+- Nav links: Sākums, Par mums, Ēdienkarte, Galerija, Kontakti
+- CTA button right: "Rezervēt galdu" (scrolls to Kontakti section)
+- Mobile: hamburger menu on screens <768px
+- Background: white with subtle shadow when scrolled
+- Active nav link: clementine orange underline
+
+### 3. HERO SECTION
+- Full-width background image: cafe exterior in winter (image #1)
+- Dark gradient overlay on image for text readability
+- Headline: "Clementine — ģimenes kafejnīca Jelgavā" (Playfair Display, large, white)
+- Subheadline: "Vieta, kura apvieno cilvēkus. Brokastis visas dienas garumā, gardi ēdieni un pašceptas kūkas." (Inter, white, slightly smaller)
+- Two CTA buttons:
+  - Primary: "Skatīt ēdienkarti" (scrolls to Ēdienkarte) — clementine orange background, white text
+  - Secondary: "Rezervēt galdu" (scrolls to Kontakti) — transparent with white border
+- Subtle fade-in animation on load
+
+### 4. PAR MUMS (About Us)
+- Heading: "Par Clementine" (Playfair Display)
+- Two-column layout on desktop: text left, image right
+- Story text (in Latvian):
+  "Kafejnīca "Clementine" ir ģimenes bizness, kuru 2025. gada martā atvēra Karīna un Dmitrijs Kirilovi. Karīna par šo vietu sapņoja jau desmit gadus — viņa bieži gāja garām un nodomāja: kādreiz man šeit būs kafejnīca. Kad iepriekšējie saimnieki atbrīvoja telpas, abiem ar vīru tapa skaidrs — tagad ir īstais brīdis rīkoties. Viss izremontēts pašu spēkiem."
+- Quote block: "Es dzīvoju netālu, bieži gāju garām šai vietai un vienmēr pie sevis nodomāju – kādreiz man šeit būs kafejnīca." — Karīna
+- Values list (with small icons):
+  - Ģimeniska siltuma atmosfēra
+  - Pašgatavoti ēdieni un kūkas
+  - Individuāla pieeja katram viesim
+  - Kvalitatīvas sastāvdaļas
+  - Mājīga vide bez restorāna stingrības
+- Image: interior photo (image #2)
+
+### 5. ĒDIENKARTE (Menu)
+- Heading: "Mūsu ēdienkarte"
+- Note below heading: "Papildus iespējams pielāgot ēdienu jūsu gaumei."
+- Tabbed or grouped card layout by category:
+
+Brokastis (All-day breakfast):
+- Pilngraudu maizes tosti ar avokādo smēriņu, plaučolu, lasi vai bekonu — 10,00 €
+- Angļu brokastis — 8,50 €
+- Čorizo desiņas ar kartupeļu biezeni, salātiem un mērci — 8,50 €
+- [Placeholder: add 2-3 more breakfast items with prices 7,00–12,00 €]
+
+Otrie ēdieni:
+- [Placeholder: 4-5 items, typical cafe mains, prices 8,00–15,00 €]
+
+Deserti un kūkas:
+- Pašceptas kūkas (homemade cakes) — [price placeholder 4,50 €]
+- Melleņu tartes — [price placeholder 4,00 €]
+- Karamelizētu riekstu tartes — [price placeholder 4,00 €]
+- Sīrņiki ar ogām (cottage cheese pancakes) — [price placeholder 5,00 €]
+- [Placeholder: 2-3 more desserts, prices 3,50–6,00 €]
+
+Dzērieni:
+- Kafija (coffee) — 2,50–4,00 €
+- Tēja (tea) — 2,00–3,50 €
+- Smūtiji (smoothies) — 4,00–5,50 €
+- Kokteiļi (cocktails) — 5,00–8,00 €
+- Lattes — 3,00–4,50 €
+- [Placeholder: fresh juices, lemonade]
+
+- Each item: name, short description, price on the right
+- Category headers with clementine orange accent
+- Image accents: dessert photo (image #3) and syrniki photo (image #4) placed decoratively
+
+### 6. GALERIJA (Gallery)
+- Heading: "Mūsu kafejnīca"
+- Masonry grid layout: 2 columns on desktop, 1 on mobile
+- 5 images in this order:
+  1. Cafe exterior winter (image #1)
+  2. Interior warm vibe (image #2)
+  3. Desserts display (image #3)
+  4. Syrniki with blueberries (image #4)
+  5. Breakfast plates and coffee (image #5)
+- Lightbox modal on click — image opens in centered overlay with dark background, close button, click outside to close
+- Subtle hover zoom effect on images (scale 1.05)
+
+### 7. KO PIEDĀVĀJAM (What We Offer / Features)
+- Heading: "Ko piedāvājam"
+- 8 feature cards in a grid (4 on desktop, 2 on tablet, 1 on mobile):
+  1. Ģimenēm ar bērniem — Family-friendly environment, children's corner
+  2. Cilvēkiem ar kustību traucējumiem — Accessible venue for people with mobility impairments
+  3. Kāzu un svinību vieta — Weddings, birthdays, banquets, celebrations
+  4. Degustācijas — Special tasting events
+  5. Maksājums ar karti — All types of payment cards accepted
+  6. Bezmaksas auto stāvvieta — Convenient free parking
+  7. Ēdienu pielāgošana — Food customized to your taste and preferences
+  8. Wi-Fi — Free internet access
+- Each card: icon (use simple SVG or emoji), title, short description
+- Card background: white, soft shadow, rounded corners, hover lift effect
+
+### 8. VIESU ATSAUKSMES (Testimonials)
+- Heading: "Ko saka mūsu viesi"
+- 4 testimonial cards in a row (1 on mobile):
+  1. "Viss bija ļoti garšīgi un skaisti! Paldies!" — ★★★★★
+  2. "Mājīga atmosfēra un lieliska apkalpošana." — ★★★★★
+  3. "Labākā kafejnīca Jelgavā! Noteikti atgriezīsimies." — ★★★★★
+  4. "Pašceptās kūkas ir fantastiskas!" — ★★★★★
+- Note below: "Atsauksmes no Google Maps un Facebook" (placeholder — to be updated with real reviews)
+- Card style: cream background, quote marks in clementine orange, star ratings in gold/yellow
+
+### 9. KONTAKTI (Contact)
+- Heading: "Kontakti"
+- Two-column layout:
+
+Left column — Contact info:
+- Address: Akadēmijas iela 4a, Jelgava, LV-3001
+- Phone: 29587936 (clickable tel:+37129587936)
+- Email: info@clementine.lv (clickable mailto:)
+- Working hours table:
+  | Diena | Laiks |
+  |-------|-------|
+  | Pirmdiena | Pēc pieprasījuma |
+  | Otrdiena–Ceturtdiena | 8:00–19:00 |
+  | Piektdiena | 8:00–21:00 |
+  | Sestdiena | 9:00–21:00 |
+  | Svētdiena | 9:00–18:00 |
+- Languages: Latviešu, English, Русский
+- Badges/Tags:
+  - Maksājums ar karti 💳
+  - Bezmaksas auto stāvvieta 🅿️
+  - Pieejama cilvēkiem ar kustību traucējumiem ♿
+  - Ģimenēm ar bērniem 👨‍👩‍👧‍👦
+
+Right column — Google Maps:
+- Embedded Google Maps iframe showing Akadēmijas iela 4a, Jelgava, Latvia
+- Use standard Google Maps embed URL (no API key needed)
+- Map container: rounded corners, subtle shadow
+
+Below columns — Social Media:
+- Instagram icon (placeholder link — to be updated)
+- Facebook icon (placeholder link — to be updated)
+- Style: circular buttons, clementine orange background, white icons
+
+### 10. FOOTER
+- Background: charcoal (#2D2D2D), text: white/cream
+- Logo: "Clementine" in Playfair Display
+- Quick links: Sākums, Par mums, Ēdienkarte, Galerija, Kontakti
+- Social icons: Instagram, Facebook
+- Copyright: "© 2026 SIA Clementine. Visas tiesības aizsargātas."
+- Reģ. nr.: 40203560761
+- Address line: "Jelgava, Latvija"
+
+---
+
+## SEO & METADATA
+
+### HTML Head
+- Title: Clementine — Ģimenes kafejnīca Jelgavā | Brokastis, Kūkas, Kafija
+- Meta description: Mājīga ģimenes kafejnīca Jelgavā. Brokastis visas dienas garumā, otrie ēdieni, deserti un pašceptas kūkas. Akadēmijas iela 4a. SIA Clementine.
+- Meta keywords: kafejnīca Jelgava, brokastis Jelgava, kūkas Jelgava, ģimenes kafejnīca, Clementine Jelgava
+- Viewport: width=device-width, initial-scale=1
+- Charset: UTF-8
+- Language: lv
+
+### Open Graph (Facebook sharing)
+- og:title: Clementine — Ģimenes kafejnīca Jelgavā
+- og:description: Mājīga ģimenes kafejnīca Jelgavā. Brokastis visas dienas garumā, otrie ēdieni, deserti un pašceptas kūkas.
+- og:image: [cafe exterior winter image URL]
+- og:type: website
+- og:locale: lv_LV
+
+### Twitter Card
+- twitter:card: summary_large_image
+- twitter:title: Clementine — Ģimenes kafejnīca Jelgavā
+- twitter:description: Mājīga ģimenes kafejnīca Jelgavā. Brokastis visas dienas garumā, otrie ēdieni, deserti un pašceptas kūkas.
+- twitter:image: [cafe exterior winter image URL]
+
+### JSON-LD Structured Data (Schema.org Restaurant)
+Include this as a <script type="application/ld+json"> in the HTML head:
+
+{
+  "@context": "https://schema.org",
+  "@type": "Restaurant",
+  "name": "Clementine",
+  "description": "Mājīga ģimenes kafejnīca Jelgavā. Brokastis visas dienas garumā, otrie ēdieni, deserti un pašceptas kūkas.",
+  "url": "https://clementine.lv",
+  "telephone": "+37129587936",
+  "email": "info@clementine.lv",
+  "priceRange": "€€",
+  "servesCuisine": ["Latvian", "European", "Breakfast", "Cafe"],
+  "paymentAccepted": "Card",
+  "currenciesAccepted": "EUR",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Akadēmijas iela 4a",
+    "addressLocality": "Jelgava",
+    "postalCode": "LV-3001",
+    "addressCountry": "LV"
+  },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": "56.6483",
+    "longitude": "23.7242"
+  },
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Tuesday", "Wednesday", "Thursday"],
+      "opens": "08:00",
+      "closes": "19:00"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "Friday",
+      "opens": "08:00",
+      "closes": "21:00"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "Saturday",
+      "opens": "09:00",
+      "closes": "21:00"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "Sunday",
+      "opens": "09:00",
+      "closes": "18:00"
+    }
+  ],
+  "image": ["[cafe exterior image URL]", "[interior image URL]", "[desserts image URL]"],
+  "acceptsReservations": "True",
+  "hasMenu": "True",
+  "isAccessibleForFree": "False",
+  "publicAccess": "True"
+}
+
+---
+
+## ANIMATIONS
+
+- Subtle fade-in + translateY(20px → 0) on scroll for each section
+- Use Intersection Observer API (lightweight, no extra libraries)
+- Animation trigger: when section is 20% visible in viewport
+- Duration: 600ms, easing: ease-out
+- Stagger: 100ms delay between elements in a grid
+- Hero: fade-in on page load (800ms)
+- Gallery images: hover scale 1.05 with 300ms transition
+- Cards: hover lift (translateY -4px, shadow increase)
+- Buttons: hover brightness increase or subtle scale
+
+---
+
+## RESPONSIVENESS
+
+- Mobile first approach
+- < 640px: Single column, hamburger menu, stacked sections, full-width images
+- 640–1024px: 2-column grids where applicable
+- > 1024px: Full layout, 2-column about/contact, 4-column features, masonry gallery
+- Hero text: scale down on mobile (headline ~32px mobile, ~56px desktop)
+- Navigation: hamburger on <768px, full horizontal on ≥768px
+- Gallery: 1 column mobile, 2 columns tablet+, masonry desktop
+- Menu: stacked cards on mobile, grouped grid on desktop
+- Font sizes: use clamp() for fluid scaling where possible
+
+---
+
+## TECHNICAL REQUIREMENTS
+
+- Framework: React-based single-page app (Lovable default stack)
+- Styling: Tailwind CSS with custom color tokens
+- Fonts: Google Fonts — Playfair Display (400, 700) + Inter (400, 500, 600)
+- Icons: Lucide React icons (or simple SVGs)
+- Images: Import as ES6 modules from src/assets/
+- No backend needed — this is a static informational site
+- Reservation: "Rezervēt galdu" CTA scrolls to Kontakti section + tel: link for phone reservations
+- Google Maps: Plain iframe embed (no API key required)
+- No cookies banner needed for now (can be added later if required)
+- Performance: Lazy load images below the fold, optimize image sizes
+
+---
+
+## NAVIGATION ANCHORS
+
+Use these anchor IDs for smooth scrolling:
+- #sakums or top — Hero
+- #par-mums — About
+- #edienkarte — Menu
+- #galerija — Gallery
+- #kontakti — Contact
+
+---
+
+## IMPORTANT NOTES
+
+1. All text must be in LATVIAN. No English UI elements.
+2. Placeholder content marked with [Placeholder] should be filled with realistic Latvian cafe menu items and prices.
+3. Social media links are placeholders — update with real Instagram/Facebook URLs when available.
+4. Email is a placeholder — confirm with owners.
+5. Google Maps coordinates should be accurate for Akadēmijas iela 4a, Jelgava.
+6. Images: If the provided image URLs don't work, use high-quality placeholder images from Unsplash or similar that match the described scenes (cozy cafe, winter exterior, desserts, breakfast, interior).
+7. The site should feel like a "warm hug" — soft, inviting, never aggressive or corporate.
+
+Build this as a complete, polished, production-ready website. Make it feel premium and trustworthy while maintaining the family-friendly, cozy vibe.
