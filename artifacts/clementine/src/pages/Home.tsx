@@ -4,6 +4,7 @@ import { Phone, MapPin, Clock, Menu, X, XIcon } from "lucide-react";
 import { FaInstagram, FaFacebook } from "react-icons/fa";
 import { useQuery } from "@tanstack/react-query";
 import { api } from "@/lib/api";
+import { useLanguage, type Lang } from "@/lib/i18n";
 
 import exteriorImg from "@assets/image_1780164017083.png";
 import interiorImg from "@assets/image_1780163997727.png";
@@ -20,16 +21,34 @@ interface GalleryImageRow { id: number; imageUrl: string; caption: string; }
 interface OpeningHourRow { id?: number; dayLv: string; hours: string; }
 type BusinessInfo = Record<string, string>;
 
-const MENU_TABS = [
-  { id: "brokastis", label: "Brokastis" },
-  { id: "otrie", label: "Otrie ēdieni" },
-  { id: "deserti", label: "Deserti" },
-  { id: "dzērieni", label: "Dzērieni" },
-];
+// ─── LANGUAGE SWITCHER ────────────────────────────────────────────────────────
+
+const LANG_FLAGS: Record<Lang, string> = { lv: "LV", en: "EN", ru: "RU" };
+
+const LangSwitcher = () => {
+  const { lang, setLang } = useLanguage();
+  return (
+    <div className="flex items-center gap-1 text-xs font-semibold">
+      {(["lv", "en", "ru"] as Lang[]).map((l, i) => (
+        <React.Fragment key={l}>
+          {i > 0 && <span className="opacity-30">|</span>}
+          <button
+            onClick={() => setLang(l)}
+            className={`px-1.5 py-0.5 rounded transition-colors ${lang === l ? "text-primary font-bold" : "text-foreground/70 hover:text-foreground"}`}
+            aria-label={l.toUpperCase()}
+          >
+            {LANG_FLAGS[l]}
+          </button>
+        </React.Fragment>
+      ))}
+    </div>
+  );
+};
 
 // ─── TOP INFO BAR ─────────────────────────────────────────────────────────────
 
 const TopInfo = ({ info }: { info: BusinessInfo }) => {
+  const { t } = useLanguage();
   const phone = info.phone || "+371 29 587 936";
   const address = info.address || "Akadēmijas iela 4a, Jelgava";
 
@@ -43,8 +62,11 @@ const TopInfo = ({ info }: { info: BusinessInfo }) => {
           <MapPin size={14} /> {address}
         </span>
       </div>
-      <div className="flex items-center gap-1">
-        <Clock size={14} /> Darba laiks: O: pēc piepras. | Ot–Ct: 8–19 | Pk: 8–21 | S: 9–21 | Sv: 9–18
+      <div className="flex items-center gap-3">
+        <span className="flex items-center gap-1">
+          <Clock size={14} /> {t.topbar.hours} O: pēc piepras. | Ot–Ct: 8–19 | Pk: 8–21 | S: 9–21 | Sv: 9–18
+        </span>
+        <LangSwitcher />
       </div>
     </div>
   );
@@ -53,6 +75,7 @@ const TopInfo = ({ info }: { info: BusinessInfo }) => {
 // ─── HEADER ───────────────────────────────────────────────────────────────────
 
 const Header = () => {
+  const { t } = useLanguage();
   const [isOpen, setIsOpen] = React.useState(false);
   const [scrolled, setScrolled] = React.useState(false);
 
@@ -63,11 +86,11 @@ const Header = () => {
   }, []);
 
   const navLinks = [
-    { name: "Sākums", href: "#sakums" },
-    { name: "Par mums", href: "#par-mums" },
-    { name: "Ēdienkarte", href: "#edienkarte" },
-    { name: "Galerija", href: "#galerija" },
-    { name: "Kontakti", href: "#kontakti" },
+    { name: t.nav.home, href: "#sakums" },
+    { name: t.nav.about, href: "#par-mums" },
+    { name: t.nav.menu, href: "#edienkarte" },
+    { name: t.nav.gallery, href: "#galerija" },
+    { name: t.nav.contacts, href: "#kontakti" },
   ];
 
   return (
@@ -86,13 +109,17 @@ const Header = () => {
             </a>
           ))}
           <a href="#kontakti" className="bg-primary text-primary-foreground px-6 py-2.5 rounded-full text-sm font-medium hover:bg-primary/90 transition-colors shadow-sm">
-            Rezervēt galdu
+            {t.nav.reserve}
           </a>
+          <LangSwitcher />
         </nav>
 
-        <button className="md:hidden p-2 text-foreground" onClick={() => setIsOpen(!isOpen)}>
-          {isOpen ? <X size={24} /> : <Menu size={24} />}
-        </button>
+        <div className="md:hidden flex items-center gap-3">
+          <LangSwitcher />
+          <button className="p-2 text-foreground" onClick={() => setIsOpen(!isOpen)}>
+            {isOpen ? <X size={24} /> : <Menu size={24} />}
+          </button>
+        </div>
       </div>
 
       {isOpen && (
@@ -105,7 +132,7 @@ const Header = () => {
             </a>
           ))}
           <a href="#kontakti" className="bg-primary text-primary-foreground px-6 py-3 rounded-full text-center font-medium mt-2" onClick={() => setIsOpen(false)}>
-            Rezervēt galdu
+            {t.nav.reserve}
           </a>
         </div>
       )}
@@ -115,42 +142,46 @@ const Header = () => {
 
 // ─── HERO ─────────────────────────────────────────────────────────────────────
 
-const Hero = () => (
-  <section id="sakums" className="relative min-h-[90vh] flex items-center justify-center pt-20 overflow-hidden">
-    <div className="absolute inset-0 z-0">
-      <img src={exteriorImg} alt="Clementine kafejnīca ziemā" className="w-full h-full object-cover" />
-      <div className="absolute inset-0 bg-black/45" />
-    </div>
-    <motion.div
-      initial={{ opacity: 0, y: 30 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.8 }}
-      className="relative z-10 text-center px-4 max-w-4xl mx-auto"
-    >
-      <h1 className="text-5xl md:text-7xl font-serif text-white mb-6 leading-tight">
-        Clementine — ģimenes<br />kafejnīca Jelgavā
-      </h1>
-      <p className="text-lg md:text-xl text-white/90 mb-10 max-w-2xl mx-auto font-sans leading-relaxed">
-        Vieta, kura apvieno cilvēkus. Brokastis visas dienas garumā, gardi ēdieni un pašceptas kūkas.
-      </p>
-      <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-        <a href="#edienkarte" className="bg-primary text-primary-foreground px-8 py-3.5 rounded-full font-medium hover:bg-primary/90 transition-colors w-full sm:w-auto text-center">
-          Skatīt ēdienkarti
-        </a>
-        <a href="#kontakti" className="bg-transparent border border-white text-white px-8 py-3.5 rounded-full font-medium hover:bg-white/10 transition-colors w-full sm:w-auto text-center">
-          Rezervēt galdu
-        </a>
+const Hero = () => {
+  const { t } = useLanguage();
+  return (
+    <section id="sakums" className="relative min-h-[90vh] flex items-center justify-center pt-20 overflow-hidden">
+      <div className="absolute inset-0 z-0">
+        <img src={exteriorImg} alt="Clementine kafejnīca ziemā" className="w-full h-full object-cover" />
+        <div className="absolute inset-0 bg-black/45" />
       </div>
-    </motion.div>
-  </section>
-);
+      <motion.div
+        initial={{ opacity: 0, y: 30 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.8 }}
+        className="relative z-10 text-center px-4 max-w-4xl mx-auto"
+      >
+        <h1 className="text-5xl md:text-7xl font-serif text-white mb-6 leading-tight whitespace-pre-line">
+          {t.hero.title}
+        </h1>
+        <p className="text-lg md:text-xl text-white/90 mb-10 max-w-2xl mx-auto font-sans leading-relaxed">
+          {t.hero.subtitle}
+        </p>
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <a href="#edienkarte" className="bg-primary text-primary-foreground px-8 py-3.5 rounded-full font-medium hover:bg-primary/90 transition-colors w-full sm:w-auto text-center">
+            {t.hero.viewMenu}
+          </a>
+          <a href="#kontakti" className="bg-transparent border border-white text-white px-8 py-3.5 rounded-full font-medium hover:bg-white/10 transition-colors w-full sm:w-auto text-center">
+            {t.hero.reserve}
+          </a>
+        </div>
+      </motion.div>
+    </section>
+  );
+};
 
 // ─── ABOUT ────────────────────────────────────────────────────────────────────
 
 const About = ({ info }: { info: BusinessInfo }) => {
-  const story = info.about_story || "Kafejnīca \"Clementine\" ir ģimenes bizness, kuru 2025. gada martā atvēra Karīna un Dmitrijs Kirilovi. Karīna par šo vietu sapņoja jau desmit gadus — viņa bieži gāja garām un nodomāja: kādreiz man šeit būs kafejnīca. Kad iepriekšējie saimnieki atbrīvoja telpas, abiem ar vīru tapa skaidrs — tagad ir īstais brīdis rīkoties. Viss izremontēts pašu spēkiem.";
-  const quote = info.about_quote || "Es dzīvoju netālu, bieži gāju garām šai vietai un vienmēr pie sevis nodomāju – kādreiz man šeit būs kafejnīca.";
-  const quoteAuthor = info.about_quote_author || "Karīna";
+  const { t } = useLanguage();
+  const story = info.about_story || t.about.storyFallback;
+  const quote = info.about_quote || t.about.quoteFallback;
+  const quoteAuthor = info.about_quote_author || t.about.quoteAuthorFallback;
 
   return (
     <section id="par-mums" className="py-24 bg-background">
@@ -162,20 +193,14 @@ const About = ({ info }: { info: BusinessInfo }) => {
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            <h2 className="text-4xl font-serif text-foreground mb-6">Par Clementine</h2>
+            <h2 className="text-4xl font-serif text-foreground mb-6">{t.about.title}</h2>
             <div className="text-foreground/80 space-y-6 text-lg leading-relaxed">
               <p>{story}</p>
               <blockquote className="border-l-4 border-primary pl-6 py-2 italic font-serif text-xl text-foreground">
                 "{quote}" — {quoteAuthor}
               </blockquote>
               <ul className="space-y-3 mt-8">
-                {[
-                  "Ģimeniska siltuma atmosfēra",
-                  "Pašgatavoti ēdieni un kūkas",
-                  "Individuāla pieeja katram viesim",
-                  "Kvalitatīvas sastāvdaļas",
-                  "Mājīga vide bez restorāna stingrības",
-                ].map((item, i) => (
+                {t.about.features.map((item, i) => (
                   <li key={i} className="flex items-center gap-3">
                     <span className="text-primary font-bold text-xl">✓</span>
                     <span>{item}</span>
@@ -203,7 +228,15 @@ const About = ({ info }: { info: BusinessInfo }) => {
 // ─── MENU SECTION ─────────────────────────────────────────────────────────────
 
 const MenuSection = ({ items }: { items: MenuItemRow[] }) => {
+  const { t } = useLanguage();
   const [activeTab, setActiveTab] = React.useState("brokastis");
+
+  const MENU_TABS = [
+    { id: "brokastis", label: t.menu.tabs.brokastis },
+    { id: "otrie", label: t.menu.tabs.otrie },
+    { id: "deserti", label: t.menu.tabs.deserti },
+    { id: "dzērieni", label: t.menu.tabs.dzērieni },
+  ];
 
   const tabItems = items.filter(i => i.category === activeTab);
 
@@ -211,8 +244,8 @@ const MenuSection = ({ items }: { items: MenuItemRow[] }) => {
     <section id="edienkarte" className="py-24 bg-card text-card-foreground">
       <div className="max-w-5xl mx-auto px-4">
         <div className="text-center mb-16">
-          <h2 className="text-4xl font-serif mb-4">Mūsu ēdienkarte</h2>
-          <p className="text-muted-foreground">Papildus iespējams pielāgot ēdienu jūsu gaumei.</p>
+          <h2 className="text-4xl font-serif mb-4">{t.menu.title}</h2>
+          <p className="text-muted-foreground">{t.menu.subtitle}</p>
         </div>
 
         <div className="flex flex-wrap justify-center gap-2 md:gap-8 mb-12 border-b border-border">
@@ -247,7 +280,7 @@ const MenuSection = ({ items }: { items: MenuItemRow[] }) => {
               {item.description && <p className="text-sm text-muted-foreground mt-1">{item.description}</p>}
             </div>
           )) : (
-            <p className="text-muted-foreground col-span-2 text-center py-8">Šobrīd nav pieejamu vienumu</p>
+            <p className="text-muted-foreground col-span-2 text-center py-8">{t.menu.empty}</p>
           )}
         </motion.div>
 
@@ -270,7 +303,7 @@ const MenuSection = ({ items }: { items: MenuItemRow[] }) => {
 
         <div className="mt-16 text-center">
           <a href="#kontakti" className="inline-block bg-secondary text-secondary-foreground px-8 py-3 rounded-full font-medium hover:bg-secondary/90 transition-colors">
-            Sazināties par pilnu ēdienkarti
+            {t.menu.contactLink}
           </a>
         </div>
       </div>
@@ -283,16 +316,17 @@ const MenuSection = ({ items }: { items: MenuItemRow[] }) => {
 const FALLBACK_GALLERY = [exteriorImg, interiorImg, cakesImg, pancakesImg, breakfastImg, mainDishesImg];
 
 const Gallery = ({ images }: { images: GalleryImageRow[] }) => {
+  const { t } = useLanguage();
   const [selectedImg, setSelectedImg] = React.useState<string | null>(null);
 
   const displayImages: { src: string; alt: string }[] = images.length > 0
-    ? images.map(i => ({ src: i.imageUrl, alt: i.caption || "Galerija" }))
-    : FALLBACK_GALLERY.map((src, i) => ({ src, alt: `Galerija ${i + 1}` }));
+    ? images.map(i => ({ src: i.imageUrl, alt: i.caption || t.gallery.title }))
+    : FALLBACK_GALLERY.map((src, i) => ({ src, alt: `${t.gallery.title} ${i + 1}` }));
 
   return (
     <section id="galerija" className="py-24 bg-background">
       <div className="max-w-7xl mx-auto px-4">
-        <h2 className="text-4xl font-serif text-center mb-16">Mūsu kafejnīca</h2>
+        <h2 className="text-4xl font-serif text-center mb-16">{t.gallery.title}</h2>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 auto-rows-[250px]">
           {displayImages.map((img, i) => (
@@ -303,7 +337,7 @@ const Gallery = ({ images }: { images: GalleryImageRow[] }) => {
             >
               <img src={img.src} alt={img.alt} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
               <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-300" />
-              {img.alt && img.alt !== "Galerija" && (
+              {img.alt && img.alt !== t.gallery.title && (
                 <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/60 to-transparent p-3 opacity-0 group-hover:opacity-100 transition-opacity">
                   <p className="text-white text-sm">{img.alt}</p>
                 </div>
@@ -318,7 +352,7 @@ const Gallery = ({ images }: { images: GalleryImageRow[] }) => {
           <button className="absolute top-6 right-6 text-white hover:text-primary transition-colors" onClick={() => setSelectedImg(null)}>
             <XIcon size={32} />
           </button>
-          <img src={selectedImg} alt="Palielināts attēls" className="max-w-full max-h-[90vh] object-contain rounded-sm" onClick={(e) => e.stopPropagation()} />
+          <img src={selectedImg} alt="" className="max-w-full max-h-[90vh] object-contain rounded-sm" onClick={(e) => e.stopPropagation()} />
         </div>
       )}
     </section>
@@ -328,23 +362,14 @@ const Gallery = ({ images }: { images: GalleryImageRow[] }) => {
 // ─── FEATURES ────────────────────────────────────────────────────────────────
 
 const Features = () => {
-  const features = [
-    { icon: "👨‍👩‍👧", title: "Ģimenēm ar bērniem", desc: "Mājīga vide, piemērota visai ģimenei" },
-    { icon: "♿", title: "Pieejamība", desc: "Pieejama cilvēkiem ar kustību traucējumiem" },
-    { icon: "💍", title: "Kāzu vieta", desc: "Kāzas, banketi, dzimšanas dienas un svinības" },
-    { icon: "🍷", title: "Degustācijas", desc: "Īpaši degustācijas pasākumi" },
-    { icon: "💳", title: "Maksājums ar karti", desc: "Pieņemam visas maksājumu kartes" },
-    { icon: "🅿️", title: "Stāvvieta", desc: "Bezmaksas auto stāvvieta" },
-    { icon: "🍽️", title: "Ēdienu pielāgošana", desc: "Pielāgojam ēdienus jūsu gaumei" },
-    { icon: "📶", title: "Wi-Fi", desc: "Bezmaksas internets" },
-  ];
+  const { t } = useLanguage();
 
   return (
     <section className="py-24 bg-card">
       <div className="max-w-7xl mx-auto px-4">
-        <h2 className="text-4xl font-serif text-center mb-16">Ko piedāvājam</h2>
+        <h2 className="text-4xl font-serif text-center mb-16">{t.features.title}</h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {features.map((f, i) => (
+          {t.features.items.map((f, i) => (
             <motion.div
               key={i}
               initial={{ opacity: 0, y: 20 }}
@@ -366,27 +391,31 @@ const Features = () => {
 
 // ─── TESTIMONIALS ─────────────────────────────────────────────────────────────
 
-const Testimonials = ({ reviews }: { reviews: TestimonialRow[] }) => (
-  <section id="atsauksmes" className="py-24 bg-background">
-    <div className="max-w-7xl mx-auto px-4">
-      <h2 className="text-4xl font-serif text-center mb-16">Ko saka mūsu viesi</h2>
-      <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-        {reviews.map((r) => (
-          <div key={r.id} className="bg-card p-8 rounded-2xl shadow-sm border border-border relative">
-            <span className="absolute top-4 right-6 text-6xl text-primary/20 font-serif leading-none">"</span>
-            <div className="text-yellow-400 mb-4 text-sm">{"⭐".repeat(r.rating)}</div>
-            <p className="text-foreground/80 mb-6 italic relative z-10">"{r.text}"</p>
-            <p className="font-medium text-foreground">— {r.authorName}</p>
-          </div>
-        ))}
+const Testimonials = ({ reviews }: { reviews: TestimonialRow[] }) => {
+  const { t } = useLanguage();
+  return (
+    <section id="atsauksmes" className="py-24 bg-background">
+      <div className="max-w-7xl mx-auto px-4">
+        <h2 className="text-4xl font-serif text-center mb-16">{t.testimonials.title}</h2>
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+          {reviews.map((r) => (
+            <div key={r.id} className="bg-card p-8 rounded-2xl shadow-sm border border-border relative">
+              <span className="absolute top-4 right-6 text-6xl text-primary/20 font-serif leading-none">"</span>
+              <div className="text-yellow-400 mb-4 text-sm">{"⭐".repeat(r.rating)}</div>
+              <p className="text-foreground/80 mb-6 italic relative z-10">"{r.text}"</p>
+              <p className="font-medium text-foreground">— {r.authorName}</p>
+            </div>
+          ))}
+        </div>
       </div>
-    </div>
-  </section>
-);
+    </section>
+  );
+};
 
 // ─── CONTACT ──────────────────────────────────────────────────────────────────
 
 const Contact = ({ info, hours }: { info: BusinessInfo; hours: OpeningHourRow[] }) => {
+  const { t } = useLanguage();
   const phone = info.phone || "+371 29 587 936";
   const address = info.address || "Akadēmijas iela 4a, Jelgava, LV-3001";
   const email = info.email || "info@clementine.lv";
@@ -398,7 +427,7 @@ const Contact = ({ info, hours }: { info: BusinessInfo; hours: OpeningHourRow[] 
       <div className="max-w-7xl mx-auto px-4">
         <div className="grid lg:grid-cols-2 gap-16">
           <div>
-            <h2 className="text-4xl font-serif mb-8">Kontakti</h2>
+            <h2 className="text-4xl font-serif mb-8">{t.contact.title}</h2>
 
             <div className="space-y-6 mb-10 text-lg">
               <p className="flex items-center gap-3">
@@ -417,7 +446,7 @@ const Contact = ({ info, hours }: { info: BusinessInfo; hours: OpeningHourRow[] 
 
             {hours.length > 0 && (
               <div className="mb-10">
-                <h3 className="font-semibold mb-4 text-xl">Darba laiks</h3>
+                <h3 className="font-semibold mb-4 text-xl">{t.contact.hours}</h3>
                 <table className="w-full text-left">
                   <tbody className="divide-y divide-border">
                     {hours.map((h, i) => (
@@ -432,12 +461,12 @@ const Contact = ({ info, hours }: { info: BusinessInfo; hours: OpeningHourRow[] 
             )}
 
             <div className="flex flex-wrap gap-2 mb-8">
-              {["💳 Maksājums ar karti", "🅿️ Bezmaksas stāvvieta", "♿ Pieejams visiem", "👨‍👩‍👧 Ģimenēm draudzīga"].map((badge, i) => (
+              {t.contact.badges.map((badge, i) => (
                 <span key={i} className="bg-background px-3 py-1 rounded-full text-sm font-medium border border-border">{badge}</span>
               ))}
             </div>
 
-            <p className="text-sm text-muted-foreground mb-8">Valodas: Latviešu • English • Русский</p>
+            <p className="text-sm text-muted-foreground mb-8">{t.contact.languages}</p>
 
             <div className="flex gap-4">
               <a href={instagram} target="_blank" rel="noopener noreferrer" className="w-12 h-12 rounded-full bg-primary text-white flex items-center justify-center hover:bg-primary/90 transition-colors">
@@ -468,6 +497,7 @@ const Contact = ({ info, hours }: { info: BusinessInfo; hours: OpeningHourRow[] 
 // ─── FOOTER ───────────────────────────────────────────────────────────────────
 
 const Footer = ({ info }: { info: BusinessInfo }) => {
+  const { t } = useLanguage();
   const regNr = info.reg_nr || "40203560761";
   const instagram = info.instagram || "#";
   const facebook = info.facebook || "#";
@@ -477,15 +507,15 @@ const Footer = ({ info }: { info: BusinessInfo }) => {
       <div className="max-w-7xl mx-auto px-4 flex flex-col md:flex-row justify-between items-center gap-6">
         <div className="text-center md:text-left">
           <h2 className="font-serif text-2xl mb-2 text-white">Clementine</h2>
-          <p className="text-sm text-white/60">Reģ. nr.: {regNr} | Jelgava, Latvija</p>
+          <p className="text-sm text-white/60">{t.footer.reg} {regNr} | Jelgava, Latvija</p>
         </div>
 
         <div className="flex flex-wrap justify-center gap-6 text-sm font-medium">
-          <a href="#sakums" className="hover:text-primary transition-colors">Sākums</a>
-          <a href="#par-mums" className="hover:text-primary transition-colors">Par mums</a>
-          <a href="#edienkarte" className="hover:text-primary transition-colors">Ēdienkarte</a>
-          <a href="#galerija" className="hover:text-primary transition-colors">Galerija</a>
-          <a href="#kontakti" className="hover:text-primary transition-colors">Kontakti</a>
+          <a href="#sakums" className="hover:text-primary transition-colors">{t.nav.home}</a>
+          <a href="#par-mums" className="hover:text-primary transition-colors">{t.nav.about}</a>
+          <a href="#edienkarte" className="hover:text-primary transition-colors">{t.nav.menu}</a>
+          <a href="#galerija" className="hover:text-primary transition-colors">{t.nav.gallery}</a>
+          <a href="#kontakti" className="hover:text-primary transition-colors">{t.nav.contacts}</a>
         </div>
 
         <div className="flex flex-col items-center md:items-end gap-4">
@@ -493,7 +523,7 @@ const Footer = ({ info }: { info: BusinessInfo }) => {
             <a href={instagram} target="_blank" rel="noopener noreferrer" className="text-white/80 hover:text-white transition-colors"><FaInstagram size={20} /></a>
             <a href={facebook} target="_blank" rel="noopener noreferrer" className="text-white/80 hover:text-white transition-colors"><FaFacebook size={20} /></a>
           </div>
-          <p className="text-xs text-white/40">© 2026 SIA Clementine. Visas tiesības aizsargātas.</p>
+          <p className="text-xs text-white/40">{t.footer.rights}</p>
         </div>
       </div>
     </footer>
