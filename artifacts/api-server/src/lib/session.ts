@@ -13,7 +13,6 @@ export function createSessionMiddleware() {
     store: new PgSession({
       conString: process.env.DATABASE_URL,
       tableName: "pg_sessions",
-      createTableIfMissing: true,
     }),
     secret: process.env.SESSION_SECRET || "clementine-secret-fallback",
     resave: false,
