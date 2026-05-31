@@ -151,13 +151,19 @@ function GalleryTab() {
   const uploadImage = async (file: File) => {
     setUploading(true);
     try {
-      const { url, objectPath } = await api.post("/storage/uploads/request-url", {
-        name: file.name,
-        size: file.size,
-        contentType: file.type,
+      const BASE = import.meta.env.BASE_URL.replace(/\/$/, "");
+      const formData = new FormData();
+      formData.append("file", file);
+      const res = await fetch(`${BASE}/api/storage/upload`, {
+        method: "POST",
+        credentials: "include",
+        body: formData,
       });
-      await fetch(url, { method: "PUT", body: file, headers: { "Content-Type": file.type } });
-      const imageUrl = `/api/storage/objects/${objectPath}`;
+      if (!res.ok) {
+        const body = await res.json().catch(() => ({}));
+        throw new Error(body.error || `HTTP ${res.status}`);
+      }
+      const { imageUrl } = await res.json();
       await api.post("/gallery", { imageUrl, caption: "" });
       load();
     } finally { setUploading(false); }
