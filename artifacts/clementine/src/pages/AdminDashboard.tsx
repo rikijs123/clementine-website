@@ -73,12 +73,27 @@ function MenuTab() {
 
       {MENU_CATEGORIES.map(cat => {
         const catItems = items.filter(i => i.category === cat.value);
-        if (catItems.length === 0) return null;
         return (
           <div key={cat.value} className="mb-6">
-            <h3 className="text-sm font-semibold text-[#A8B5A0] uppercase tracking-wide mb-2">{cat.label}</h3>
+            <div className="flex items-center justify-between mb-2">
+              <h3 className="text-sm font-semibold text-[#A8B5A0] uppercase tracking-wide">{cat.label}</h3>
+              <button
+                onClick={() => setEditing({ category: cat.value, name: "", description: "", price: "5.00", active: true })}
+                className="flex items-center gap-1 text-xs text-[#F4A261] hover:text-[#e8935a] border border-[#F4A261]/40 hover:border-[#F4A261] px-2 py-1 rounded-lg transition-colors"
+                data-testid={`button-add-to-${cat.value}`}
+              >
+                <Plus size={12} /> Pievienot
+              </button>
+            </div>
             <div className="space-y-2">
-              {catItems.map(item => (
+              {catItems.length === 0 ? (
+                <button
+                  onClick={() => setEditing({ category: cat.value, name: "", description: "", price: "5.00", active: true })}
+                  className="w-full border-2 border-dashed border-gray-200 rounded-xl p-4 text-sm text-gray-400 hover:border-[#F4A261]/50 hover:text-[#F4A261] transition-colors flex items-center justify-center gap-2"
+                >
+                  <Plus size={14} /> Pievienot pirmo {cat.label.toLowerCase()} vienumu
+                </button>
+              ) : catItems.map(item => (
                 <div key={item.id} className={`flex items-center gap-3 bg-white border rounded-xl p-3 ${!item.active ? "opacity-50" : ""}`} data-testid={`card-menu-item-${item.id}`}>
                   <div className="flex-1 min-w-0">
                     <p className="font-medium text-[#2D2D2D] text-sm truncate">{item.name}</p>
