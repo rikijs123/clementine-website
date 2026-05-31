@@ -108,9 +108,6 @@ const Header = () => {
               <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary transition-all group-hover:w-full" />
             </a>
           ))}
-          <a href="#kontakti" className="bg-primary text-primary-foreground px-6 py-2.5 rounded-full text-sm font-medium hover:bg-primary/90 transition-colors shadow-sm">
-            {t.nav.reserve}
-          </a>
           <LangSwitcher />
         </nav>
 
@@ -131,9 +128,6 @@ const Header = () => {
               {link.name}
             </a>
           ))}
-          <a href="#kontakti" className="bg-primary text-primary-foreground px-6 py-3 rounded-full text-center font-medium mt-2" onClick={() => setIsOpen(false)}>
-            {t.nav.reserve}
-          </a>
         </div>
       )}
     </header>
@@ -166,8 +160,9 @@ const Hero = () => {
           <a href="#edienkarte" className="bg-primary text-primary-foreground px-8 py-3.5 rounded-full font-medium hover:bg-primary/90 transition-colors w-full sm:w-auto text-center">
             {t.hero.viewMenu}
           </a>
-          <a href="#kontakti" className="bg-transparent border border-white text-white px-8 py-3.5 rounded-full font-medium hover:bg-white/10 transition-colors w-full sm:w-auto text-center">
-            {t.hero.reserve}
+          <a href="tel:+37129587936" className="bg-transparent border border-white text-white px-8 py-3.5 rounded-full font-medium hover:bg-white/10 transition-colors w-full sm:w-auto text-center flex items-center justify-center gap-2">
+            <Phone size={18} />
+            {t.hero.reserveLabel}
           </a>
         </div>
       </motion.div>

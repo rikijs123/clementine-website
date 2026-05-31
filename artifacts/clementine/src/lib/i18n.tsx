@@ -10,7 +10,6 @@ export const translations = {
       menu: "Ēdienkarte",
       gallery: "Galerija",
       contacts: "Kontakti",
-      reserve: "Rezervēt galdu",
     },
     topbar: {
       hours: "Darba laiks:",
@@ -19,7 +18,7 @@ export const translations = {
       title: "Clementine — ģimenes\nkafejnīca Jelgavā",
       subtitle: "Vieta, kura apvieno cilvēkus. Brokastis visas dienas garumā, gardi ēdieni un pašceptas kūkas.",
       viewMenu: "Skatīt ēdienkarti",
-      reserve: "Rezervēt galdu",
+      reserveLabel: "Galds jārezervē zvanot",
     },
     about: {
       title: "Par Clementine",
@@ -84,7 +83,6 @@ export const translations = {
       menu: "Menu",
       gallery: "Gallery",
       contacts: "Contacts",
-      reserve: "Book a table",
     },
     topbar: {
       hours: "Opening hours:",
@@ -93,7 +91,7 @@ export const translations = {
       title: "Clementine — a family\ncafé in Jelgava",
       subtitle: "A place that brings people together. Breakfast all day, delicious food, and home-baked cakes.",
       viewMenu: "View menu",
-      reserve: "Book a table",
+      reserveLabel: "Reservations by phone only",
     },
     about: {
       title: "About Clementine",
@@ -158,7 +156,6 @@ export const translations = {
       menu: "Меню",
       gallery: "Галерея",
       contacts: "Контакты",
-      reserve: "Забронировать стол",
     },
     topbar: {
       hours: "Часы работы:",
@@ -167,7 +164,7 @@ export const translations = {
       title: "Clementine — семейное\nкафе в Елгаве",
       subtitle: "Место, которое объединяет людей. Завтраки весь день, вкусная еда и домашняя выпечка.",
       viewMenu: "Смотреть меню",
-      reserve: "Забронировать стол",
+      reserveLabel: "Бронирование только по телефону",
     },
     about: {
       title: "О Clementine",
