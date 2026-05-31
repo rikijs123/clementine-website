@@ -51,7 +51,7 @@ router.post("/admin/logout", (req, res) => {
 });
 
 router.get("/admin/me", requireAdmin, async (req, res) => {
-  const [admin] = await db.select({ id: adminCredentialsTable.id, username: adminCredentialsTable.username, passwordChanged: adminCredentialsTable.passwordChanged })
+  const [admin] = await db.select({ id: adminCredentialsTable.id, username: adminCredentialsTable.username, passwordChanged: adminCredentialsTable.passwordChanged, passwordChangeCount: adminCredentialsTable.passwordChangeCount })
     .from(adminCredentialsTable).where(eq(adminCredentialsTable.id, req.session.adminId!));
   if (!admin) { res.status(401).json({ error: "Unauthorized" }); return; }
   res.json(admin);
@@ -60,8 +60,8 @@ router.get("/admin/me", requireAdmin, async (req, res) => {
 router.post("/admin/change-password", requireAdmin, async (req, res) => {
   const [admin] = await db.select().from(adminCredentialsTable).where(eq(adminCredentialsTable.id, req.session.adminId!));
   if (!admin) { res.status(401).json({ error: "Unauthorized" }); return; }
-  if (admin.passwordChanged) {
-    res.status(403).json({ error: "Paroli var nomainīt tikai vienu reizi" });
+  if ((admin.passwordChangeCount ?? 0) >= 2) {
+    res.status(403).json({ error: "Paroli var nomainīt tikai divas reizes" });
     return;
   }
   const { newPassword } = req.body;
@@ -70,8 +70,11 @@ router.post("/admin/change-password", requireAdmin, async (req, res) => {
     return;
   }
   const passwordHash = await bcrypt.hash(newPassword, 12);
-  await db.update(adminCredentialsTable).set({ passwordHash, passwordChanged: true }).where(eq(adminCredentialsTable.id, admin.id));
-  res.json({ ok: true });
+  const newCount = (admin.passwordChangeCount ?? 0) + 1;
+  await db.update(adminCredentialsTable)
+    .set({ passwordHash, passwordChangeCount: newCount, passwordChanged: newCount >= 2 })
+    .where(eq(adminCredentialsTable.id, admin.id));
+  res.json({ ok: true, changesRemaining: 2 - newCount });
 });
 
 export default router;

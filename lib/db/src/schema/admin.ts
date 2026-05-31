@@ -1,4 +1,4 @@
-import { pgTable, text, serial, boolean, timestamp } from "drizzle-orm/pg-core";
+import { pgTable, text, serial, boolean, timestamp, integer } from "drizzle-orm/pg-core";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod/v4";
 
@@ -7,6 +7,7 @@ export const adminCredentialsTable = pgTable("admin_credentials", {
   username: text("username").notNull().unique(),
   passwordHash: text("password_hash").notNull(),
   passwordChanged: boolean("password_changed").notNull().default(false),
+  passwordChangeCount: integer("password_change_count").notNull().default(0),
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
 });
 

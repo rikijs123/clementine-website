@@ -10,7 +10,7 @@ interface GalleryImage { id: number; imageUrl: string; caption: string; }
 interface Testimonial { id: number; authorName: string; text: string; rating: number; }
 interface BusinessInfo { [key: string]: string; }
 interface OpeningHour { id?: number; dayLv: string; hours: string; }
-interface AdminUser { id: number; username: string; passwordChanged: boolean; }
+interface AdminUser { id: number; username: string; passwordChanged: boolean; passwordChangeCount: number; }
 
 const MENU_CATEGORIES = [
   { value: "brokastis", label: "Brokastis" },
@@ -403,8 +403,11 @@ function PasswordTab({ user }: { user: AdminUser }) {
   const [confirmPwd, setConfirmPwd] = useState("");
   const [show, setShow] = useState(false);
   const [error, setError] = useState("");
-  const [success, setSuccess] = useState(false);
+  const [changesLeft, setChangesLeft] = useState<number | null>(null);
   const [loading, setLoading] = useState(false);
+
+  const changeCount = user.passwordChangeCount ?? 0;
+  const changesRemaining = changesLeft !== null ? changesLeft : (2 - changeCount);
 
   const save = async () => {
     setError("");
@@ -412,32 +415,34 @@ function PasswordTab({ user }: { user: AdminUser }) {
     if (newPwd.length < 6) { setError("Parolei jābūt vismaz 6 simboliem"); return; }
     setLoading(true);
     try {
-      await api.post("/admin/change-password", { newPassword: newPwd });
-      setSuccess(true);
+      const res = await api.post("/admin/change-password", { newPassword: newPwd }) as { changesRemaining: number };
+      setChangesLeft(res.changesRemaining);
+      setNewPwd("");
+      setConfirmPwd("");
     } catch (e: unknown) {
       setError(e instanceof Error ? e.message : "Kļūda");
     } finally { setLoading(false); }
   };
 
-  if (user.passwordChanged) {
+  if (changesRemaining <= 0) {
     return (
       <div>
         <h2 className="text-xl font-semibold text-[#2D2D2D] mb-4">Paroles maiņa</h2>
         <div className="bg-amber-50 border border-amber-200 rounded-xl p-4 max-w-md">
           <p className="text-amber-800 text-sm">
-            <strong>Parole jau ir mainīta.</strong> Saskaņā ar drošības iestatījumiem paroli var nomainīt tikai <strong>vienu reizi</strong>. Ja nepieciešamas izmaiņas, sazinieties ar sistēmas administratoru.
+            <strong>Paroles maiņas limits sasniegts.</strong> Paroli var nomainīt tikai <strong>divas reizes</strong>. Ja nepieciešamas izmaiņas, sazinieties ar sistēmas administratoru.
           </p>
         </div>
       </div>
     );
   }
 
-  if (success) {
+  if (changesLeft !== null && changesLeft > 0) {
     return (
       <div>
         <h2 className="text-xl font-semibold text-[#2D2D2D] mb-4">Paroles maiņa</h2>
         <div className="bg-green-50 border border-green-200 rounded-xl p-4 max-w-md">
-          <p className="text-green-800 text-sm">✓ Parole veiksmīgi nomainīta! Šī bija jūsu vienīgā paroles maiņas reize.</p>
+          <p className="text-green-800 text-sm">✓ Parole veiksmīgi nomainīta! Atlikušas <strong>{changesLeft}</strong> paroles maiņas reizes.</p>
         </div>
       </div>
     );
@@ -447,7 +452,7 @@ function PasswordTab({ user }: { user: AdminUser }) {
     <div>
       <h2 className="text-xl font-semibold text-[#2D2D2D] mb-2">Paroles maiņa</h2>
       <p className="text-sm text-amber-600 bg-amber-50 border border-amber-200 rounded-lg p-3 mb-6 max-w-md">
-        ⚠️ Paroli var nomainīt <strong>tikai vienu reizi</strong>. Pēc maiņas šī iespēja vairs nebūs pieejama.
+        ⚠️ Atlikušas <strong>{changesRemaining} paroles maiņas reizes</strong> no 2 pieļaujamajām.
       </p>
       <div className="space-y-4 max-w-sm">
         <div>
